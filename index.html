@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti, Mi Amor 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    overflow: hidden;
+    font-family: 'Dancing Script', cursive;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  .cursor {
+    width: 12px; height: 12px;
+    background: rgba(100,180,255,0.9);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    box-shadow: 0 0 10px #4af, 0 0 20px #4af;
+    transition: transform 0.1s ease;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.2s ease;
+  }
+  .screen.hidden { opacity: 0; pointer-events: none; }
+
+  /* ══════════════════════════════
+     SCREEN 1 — HEART
+  ══════════════════════════════ */
+  #screen1 { background: radial-gradient(ellipse at center, #000820 0%, #000 100%); flex-direction: column; }
+
+  canvas#heartCanvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  .amor-title {
+    position: relative;
+    z-index: 10;
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: transparent;
+    background: linear-gradient(135deg, #a8d8ff, #ffffff, #4aafff, #cceeff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(100,200,255,0.8));
+    animation: titleFloat 3s ease-in-out infinite, gradientShift 4s ease infinite;
+    opacity: 0;
+    margin-top: -220px;
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes titleFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .continue-btn {
+    position: relative;
+    z-index: 10;
+    margin-top: 30px;
+    padding: 14px 38px;
+    border: 2px solid rgba(100,200,255,0.6);
+    border-radius: 50px;
+    background: rgba(0,50,100,0.3);
+    color: #aadeff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(6px);
+    letter-spacing: 0.05em;
+  }
+  .continue-btn:hover {
+    background: rgba(100,200,255,0.2);
+    border-color: #aadeff;
+    box-shadow: 0 0 25px rgba(100,200,255,0.4);
+    transform: scale(1.05);
+  }
+
+  /* ══════════════════════════════
+     SCREEN 2 — NIGHT SKY
+  ══════════════════════════════ */
+  #screen2 { background: #000510; flex-direction: column; }
+
+  canvas#skyCanvas { position: absolute; inset: 0; }
+
+  .moon-wrap {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+
+  canvas#moonCanvas {
+    filter: drop-shadow(0 0 30px rgba(200,230,255,0.6));
+    animation: moonBob 6s ease-in-out infinite;
+  }
+
+  @keyframes moonBob {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+
+  .phrase-bubble {
+    position: fixed;
+    background: rgba(5,15,40,0.92);
+    border: 1px solid rgba(150,210,255,0.5);
+    border-radius: 18px;
+    padding: 18px 26px;
+    color: #c8e8ff;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    max-width: min(360px, 85vw);
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(100,180,255,0.25), inset 0 0 20px rgba(100,180,255,0.05);
+    line-height: 1.5;
+  }
+  .phrase-bubble.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .goodnight {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: transparent;
+    background: linear-gradient(135deg, #c8e8ff, #ffffff, #89c8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(140,200,255,0.7));
+    opacity: 0;
+    animation: goodNightPulse 3s ease-in-out infinite;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+  @keyframes goodNightPulse {
+    0%,100% { filter: drop-shadow(0 0 12px rgba(140,200,255,0.7)); }
+    50% { filter: drop-shadow(0 0 28px rgba(140,200,255,1)); }
+  }
+
+  /* sparkle click effect */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 30;
+    animation: sparklePop 0.7s ease forwards;
+  }
+  @keyframes sparklePop {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1.8) rotate(180deg); opacity: 0; }
+  }
+
+  /* floating hearts */
+  .float-heart {
+    position: fixed;
+    font-size: 1.2rem;
+    pointer-events: none;
+    z-index: 25;
+    animation: floatUp 2.5s ease forwards;
+    opacity: 0.85;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.85; }
+    100% { transform: translateY(-180px) scale(0.3); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- ── SCREEN 1 ── -->
+<div class="screen" id="screen1">
+  <canvas id="heartCanvas"></canvas>
+  <div class="amor-title" id="amorTitle">Amor</div>
+  <button class="continue-btn" id="continueBtn" onclick="goToScreen2()">✨ Para ti ✨</button>
+</div>
+
+<!-- ── SCREEN 2 ── -->
+<div class="screen hidden" id="screen2">
+  <canvas id="skyCanvas"></canvas>
+  <div class="moon-wrap">
+    <canvas id="moonCanvas" width="160" height="160"></canvas>
+  </div>
+  <div class="goodnight" id="goodnightText">Buenas noches, amor 🌙</div>
+  <div class="phrase-bubble" id="phraseBubble"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   CURSOR
+══════════════════════════════════ */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+
+/* ══════════════════════════════════
+   SCREEN 1 — HEART CANVAS
+══════════════════════════════════ */
+const hCanvas = document.getElementById('heartCanvas');
+const hCtx    = hCanvas.getContext('2d');
+hCanvas.width  = window.innerWidth;
+hCanvas.height = window.innerHeight;
+
+const cx = hCanvas.width / 2;
+const cy = hCanvas.height / 2 + 60;
+
+// Parametric heart points
+function heartPoint(t, scale) {
+  const x = 16 * Math.pow(Math.sin(t), 3);
+  const y = -(13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t));
+  return { x: cx + x * scale, y: cy + y * scale };
+}
+
+// Star particles along heart path
+const TOTAL = 260;
+const particles = [];
+for (let i = 0; i < TOTAL; i++) {
+  const t = (i / TOTAL) * Math.PI * 2;
+  const scale = Math.min(hCanvas.width, hCanvas.height) / 42;
+  const target = heartPoint(t, scale);
+  particles.push({
+    x: Math.random() * hCanvas.width,
+    y: Math.random() * hCanvas.height,
+    tx: target.x, ty: target.y,
+    size: Math.random() * 2.5 + 0.8,
+    speed: Math.random() * 0.018 + 0.008,
+    hue: 190 + Math.random() * 40,
+    twinkle: Math.random() * Math.PI * 2,
+    twinkleSpeed: Math.random() * 0.06 + 0.02,
+    formed: false
+  });
+}
+
+// Extra ambient stars
+const ambientStars = Array.from({length: 120}, () => ({
+  x: Math.random() * hCanvas.width,
+  y: Math.random() * hCanvas.height,
+  r: Math.random() * 1.2 + 0.2,
+  alpha: Math.random(),
+  speed: Math.random() * 0.02 + 0.005
+}));
+
+let frame1 = 0;
+let allFormed = false;
+let titleShown = false;
+let btnShown = false;
+
+function animHeart() {
+  hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+
+  // Ambient stars
+  ambientStars.forEach(s => {
+    s.alpha += Math.sin(frame1 * s.speed) * 0.015;
+    s.alpha = Math.max(0.05, Math.min(0.7, s.alpha));
+    hCtx.beginPath();
+    hCtx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    hCtx.fillStyle = `rgba(180,220,255,${s.alpha})`;
+    hCtx.fill();
+  });
+
+  let formedCount = 0;
+  particles.forEach(p => {
+    // Move toward target
+    const dx = p.tx - p.x, dy = p.ty - p.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist > 1) {
+      p.x += dx * p.speed * (1 + dist * 0.002);
+      p.y += dy * p.speed * (1 + dist * 0.002);
+    } else {
+      p.x = p.tx; p.y = p.ty;
+      p.formed = true;
+    }
+    if (p.formed) formedCount++;
+
+    p.twinkle += p.twinkleSpeed;
+    const tw = 0.6 + 0.4 * Math.abs(Math.sin(p.twinkle));
+    const glow = p.formed ? 8 : 3;
+
+    const grad = hCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glow);
+    grad.addColorStop(0, `hsla(${p.hue},100%,95%,${tw})`);
+    grad.addColorStop(0.4, `hsla(${p.hue},100%,70%,${tw*0.7})`);
+    grad.addColorStop(1, `hsla(${p.hue},100%,60%,0)`);
+
+    hCtx.beginPath();
+    hCtx.arc(p.x, p.y, glow, 0, Math.PI*2);
+    hCtx.fillStyle = grad;
+    hCtx.fill();
+
+    // 4-point star shape on formed
+    if (p.formed) {
+      hCtx.save();
+      hCtx.translate(p.x, p.y);
+      hCtx.rotate(frame1 * 0.01 + p.twinkle);
+      hCtx.strokeStyle = `hsla(${p.hue},100%,88%,${tw*0.5})`;
+      hCtx.lineWidth = 0.6;
+      const s = p.size * 2.5;
+      hCtx.beginPath();
+      hCtx.moveTo(-s,0); hCtx.lineTo(s,0);
+      hCtx.moveTo(0,-s); hCtx.lineTo(0,s);
+      hCtx.stroke();
+      hCtx.restore();
+    }
+  });
+
+  // Heart glow overlay once formed
+  if (formedCount > TOTAL * 0.7) {
+    const grd = hCtx.createRadialGradient(cx, cy-20, 10, cx, cy-20, 200);
+    const pulse = 0.03 + 0.02 * Math.sin(frame1 * 0.04);
+    grd.addColorStop(0, `rgba(60,160,255,${pulse})`);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    hCtx.fillStyle = grd;
+    hCtx.fillRect(0, 0, hCanvas.width, hCanvas.height);
+  }
+
+  if (formedCount === TOTAL && !titleShown) {
+    titleShown = true;
+    allFormed = true;
+    document.getElementById('amorTitle').style.transition = 'opacity 1.5s ease';
+    document.getElementById('amorTitle').style.opacity = '1';
+    setTimeout(() => {
+      document.getElementById('continueBtn').style.transition = 'opacity 1s ease';
+      document.getElementById('continueBtn').style.opacity = '1';
+      btnShown = true;
+    }, 900);
+  }
+
+  frame1++;
+  requestAnimationFrame(animHeart);
+}
+animHeart();
+
+/* ══════════════════════════════════
+   TRANSITION
+══════════════════════════════════ */
+function goToScreen2() {
+  document.getElementById('screen1').classList.add('hidden');
+  setTimeout(() => {
+    document.getElementById('screen2').classList.remove('hidden');
+    initSky();
+  }, 1200);
+}
+
+/* ══════════════════════════════════
+   SCREEN 2 — SKY
+══════════════════════════════════ */
+const phrases = [
+  "Eres la estrella más brillante de mi universo 💙",
+  "Cada vez que te veo, mi corazón salta de alegría 🌙",
+  "Tu sonrisa es mi lugar favorito en el mundo ✨",
+  "Me enamoré de ti como la luna del cielo nocturno 💫",
+  "Contigo, cada momento se convierte en magia 🌟",
+  "Eres mi paz, mi calma y mi mayor alegría 💙",
+  "Pienso en ti cuando veo las estrellas y me alegra el alma 🌠",
+  "Mi amor por ti es tan infinito como este cielo 💫",
+  "Eres la luz que ilumina mis noches más oscuras 🌙",
+  "Gracias por existir y hacer mi mundo más hermoso 💙"
+];
+let phraseIdx = 0;
+
+function initSky() {
+  const sCanvas = document.getElementById('skyCanvas');
+  const sCtx    = sCanvas.getContext('2d');
+  sCanvas.width  = window.innerWidth;
+  sCanvas.height = window.innerHeight;
+
+  /* — Stars — */
+  const skyStars = Array.from({length: 200}, () => ({
+    x: Math.random() * sCanvas.width,
+    y: Math.random() * sCanvas.height,
+    r: Math.random() * 2 + 0.3,
+    alpha: Math.random() * 0.5 + 0.1,
+    twinkleOff: Math.random() * Math.PI * 2,
+    twinkleSpd: Math.random() * 0.025 + 0.008,
+    clickable: Math.random() > 0.45
+  }));
+
+  /* — Moon canvas — */
+  const mCanvas = document.getElementById('moonCanvas');
+  const mCtx    = mCanvas.getContext('2d');
+
+  function drawMoon(f) {
+    mCtx.clearRect(0, 0, 160, 160);
+    const pulse = 1 + 0.012 * Math.sin(f * 0.03);
+
+    // Outer glow
+    const glow = mCtx.createRadialGradient(80, 80, 40*pulse, 80, 80, 80*pulse);
+    glow.addColorStop(0, 'rgba(200,235,255,0.18)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    mCtx.fillStyle = glow;
+    mCtx.fillRect(0, 0, 160, 160);
+
+    // Moon body
+    const body = mCtx.createRadialGradient(70, 65, 5, 78, 78, 52*pulse);
+    body.addColorStop(0, '#f0f8ff');
+    body.addColorStop(0.5, '#d0eaff');
+    body.addColorStop(1, '#8ab8d8');
+    mCtx.beginPath();
+    mCtx.arc(80, 80, 50*pulse, 0, Math.PI*2);
+    mCtx.fillStyle = body;
+    mCtx.fill();
+
+    // Craters
+    [[55,60,6,0.1],[95,70,4,0.08],[70,95,5,0.09]].forEach(([cx,cy,cr,a]) => {
+      mCtx.beginPath();
+      mCtx.arc(cx, cy, cr, 0, Math.PI*2);
+      mCtx.fillStyle = `rgba(100,160,200,${a})`;
+      mCtx.fill();
+    });
+
+    // Shimmer rays
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2 + f * 0.005;
+      const len = 62 + 8 * Math.sin(f * 0.04 + i);
+      mCtx.save();
+      mCtx.translate(80, 80);
+      mCtx.rotate(angle);
+      const rayGrad = mCtx.createLinearGradient(50, 0, len, 0);
+      rayGrad.addColorStop(0, 'rgba(200,235,255,0.15)');
+      rayGrad.addColorStop(1, 'rgba(200,235,255,0)');
+      mCtx.beginPath();
+      mCtx.moveTo(50, 0);
+      mCtx.lineTo(len, 0);
+      mCtx.lineWidth = 3;
+      mCtx.strokeStyle = rayGrad;
+      mCtx.stroke();
+      mCtx.restore();
+    }
+  }
+
+  /* — Sky gradient — */
+  function drawSkyBg(f) {
+    const grad = sCtx.createRadialGradient(
+      sCanvas.width*0.5, sCanvas.height*0.2, 80,
+      sCanvas.width*0.5, sCanvas.height*0.5, sCanvas.height
+    );
+    grad.addColorStop(0, '#03122e');
+    grad.addColorStop(0.5, '#010c1e');
+    grad.addColorStop(1, '#000508');
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+
+    // Moon light cone
+    const moonX = sCanvas.width / 2;
+    const moonY = sCanvas.height * 0.18;
+    const cone = sCtx.createRadialGradient(moonX, moonY, 30, moonX, moonY+200, 350);
+    cone.addColorStop(0, 'rgba(180,220,255,0.07)');
+    cone.addColorStop(1, 'rgba(0,0,0,0)');
+    sCtx.fillStyle = cone;
+    sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+  }
+
+  /* — Draw stars — */
+  function drawSkyStars(f) {
+    skyStars.forEach(s => {
+      const tw = 0.4 + 0.6 * Math.abs(Math.sin(f * s.twinkleSpd + s.twinkleOff));
+      sCtx.save();
+      sCtx.translate(s.x, s.y);
+
+      if (s.clickable) {
+        // Glowing clickable star
+        const sg = sCtx.createRadialGradient(0,0,0,0,0,s.r*4);
+        sg.addColorStop(0, `rgba(200,235,255,${tw*0.9})`);
+        sg.addColorStop(0.5,`rgba(140,200,255,${tw*0.4})`);
+        sg.addColorStop(1, 'rgba(0,0,0,0)');
+        sCtx.beginPath();
+        sCtx.arc(0, 0, s.r*4, 0, Math.PI*2);
+        sCtx.fillStyle = sg;
+        sCtx.fill();
+
+        // 4-point cross
+        sCtx.strokeStyle = `rgba(220,245,255,${tw*0.7})`;
+        sCtx.lineWidth = s.r * 0.7;
+        const arm = s.r * 3;
+        sCtx.beginPath();
+        sCtx.moveTo(-arm,0); sCtx.lineTo(arm,0);
+        sCtx.moveTo(0,-arm); sCtx.lineTo(0,arm);
+        sCtx.stroke();
+      } else {
+        sCtx.beginPath();
+        sCtx.arc(0, 0, s.r, 0, Math.PI*2);
+        sCtx.fillStyle = `rgba(200,230,255,${tw * s.alpha})`;
+        sCtx.fill();
+      }
+      sCtx.restore();
+    });
+  }
+
+  /* — Phrase display — */
+  const bubble = document.getElementById('phraseBubble');
+  let bubbleTimer = null;
+
+  function showPhrase(x, y) {
+    const phrase = phrases[phraseIdx % phrases.length];
+    phraseIdx++;
+    bubble.textContent = phrase;
+    // Position bubble
+    const bw = Math.min(360, window.innerWidth * 0.85);
+    let bx = x - bw / 2;
+    let by = y - 90;
+    bx = Math.max(10, Math.min(window.innerWidth - bw - 10, bx));
+    by = Math.max(10, Math.min(window.innerHeight - 100, by));
+    bubble.style.left   = bx + 'px';
+    bubble.style.top    = by + 'px';
+    bubble.style.width  = bw + 'px';
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 3000);
+  }
+
+  /* — Click handler — */
+  sCanvas.addEventListener('click', (e) => {
+    const rect = sCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    // Floating hearts
+    for (let i = 0; i < 3; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['💙','✨','💫','🌙','⭐'][Math.floor(Math.random()*5)];
+      h.style.left = (e.clientX + (Math.random()-0.5)*40) + 'px';
+      h.style.top  = e.clientY + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2600);
+    }
+
+    // Find nearest clickable star
+    let nearest = null, minDist = 60;
+    skyStars.forEach(s => {
+      if (!s.clickable) return;
+      const d = Math.hypot(s.x - mx, s.y - my);
+      if (d < minDist) { minDist = d; nearest = s; }
+    });
+
+    if (nearest) {
+      // Sparkle burst
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.innerHTML = '✦';
+      sp.style.left     = e.clientX + 'px';
+      sp.style.top      = e.clientY + 'px';
+      sp.style.color    = '#aadeff';
+      sp.style.fontSize = '2rem';
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 700);
+
+      showPhrase(e.clientX, e.clientY);
+
+      // Light up star temporarily
+      nearest.r *= 2.5;
+      setTimeout(() => nearest.r /= 2.5, 800);
+    }
+  });
+
+  // Goodnight text
+  setTimeout(() => {
+    const gn = document.getElementById('goodnightText');
+    gn.style.transition = 'opacity 2s ease';
+    gn.style.opacity = '1';
+  }, 2000);
+
+  /* — Animation loop — */
+  let frame2 = 0;
+  function animSky() {
+    drawSkyBg(frame2);
+    drawSkyStars(frame2);
+    drawMoon(frame2);
+    frame2++;
+    requestAnimationFrame(animSky);
+  }
+  animSky();
+}
+
+/* ══════════════════════════════════
+   RESIZE
+══════════════════════════════════ */
+window.addEventListener('resize', () => {
+  hCanvas.width  = window.innerWidth;
+  hCanvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
